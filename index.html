@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Commonplace — Daily Quotes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <!-- Minimalist Masthead -->
+    <header class="masthead">
+      <div class="masthead-left">
+        <span class="logo-mark">¶</span>
+        <div>
+          <h1>Commonplace</h1>
+          <p class="tagline">Daily literary & philosophical fragments</p>
+        </div>
+      </div>
+
+      <div class="masthead-right">
+        <span class="mono-label">REF</span>
+        <span class="ref-code" id="quote-id">#000</span>
+      </div>
+    </header>
+
+    <!-- Error Banner -->
+    <div class="alert" id="status" role="alert" hidden></div>
+
+    <!-- Editorial Paper Sheet -->
+    <article class="sheet" id="quote-card">
+      <div class="sheet-header">
+        <div class="tags" id="quote-tags">
+          <span>Wisdom</span>
+        </div>
+
+        <div class="sheet-tools">
+          <button class="tool-btn" id="copy-btn" type="button" title="Copy quote">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span id="copy-label">Copy</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="quote-body">
+        <blockquote class="quote-text" id="quote-content">
+          Loading an inspiring quote...
+        </blockquote>
+      </div>
+
+      <footer class="sheet-footer">
+        <div class="author-block">
+          <div class="avatar" id="author-avatar">?</div>
+          <div>
+            <p class="author-name" id="quote-author">Fetching author</p>
+            <p class="author-slug" id="quote-slug">@loading</p>
+          </div>
+        </div>
+
+        <div class="dates-block">
+          <div class="date-row">
+            <span>Added</span>
+            <time id="quote-added">—</time>
+          </div>
+          <div class="date-row">
+            <span>Updated</span>
+            <time id="quote-modified">—</time>
+          </div>
+        </div>
+      </footer>
+    </article>
+
+    <!-- Action Bar -->
+    <div class="action-bar">
+      <p class="shortcut-hint">Tip: Press <kbd>Space</kbd> to draw another card</p>
+      <button class="next-btn" id="next-quote-btn" type="button">
+        <span>Next Quote</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </button>
+    </div>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
