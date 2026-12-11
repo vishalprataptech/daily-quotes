@@ -1,6 +1,8 @@
 :root {
   --bg-paper: #f5f2eb;
+  --bg-dot: #dcd6c8;
   --card-surface: #ffffff;
+  --card-subtle: #fcfbf9;
   --ink-primary: #18181b;
   --ink-secondary: #52525b;
   --ink-muted: #8a8a93;
@@ -9,10 +11,37 @@
   --accent: #c2410c;
   --accent-hover: #9a3412;
   --accent-tint: #fff7ed;
+  --accent-border: #fed7aa;
   --tag-bg: #f4f1ea;
+  --btn-primary-bg: #18181b;
+  --btn-primary-text: #ffffff;
+  --card-shadow: 0 1px 2px rgba(24, 24, 27, 0.04), 0 12px 32px -8px rgba(24, 24, 27, 0.07);
   --danger-bg: #fef2f2;
   --danger-border: #fecaca;
   --danger-text: #b91c1c;
+}
+
+[data-theme="dark"] {
+  --bg-paper: #121214;
+  --bg-dot: #26262b;
+  --card-surface: #1b1b1f;
+  --card-subtle: #222227;
+  --ink-primary: #f4f4f6;
+  --ink-secondary: #a1a1aa;
+  --ink-muted: #71717a;
+  --border-hairline: #2c2c33;
+  --border-strong: #3c3c45;
+  --accent: #ea580c;
+  --accent-hover: #f97316;
+  --accent-tint: rgba(234, 88, 12, 0.14);
+  --accent-border: rgba(234, 88, 12, 0.35);
+  --tag-bg: #27272d;
+  --btn-primary-bg: #f4f4f6;
+  --btn-primary-text: #121214;
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 14px 34px -8px rgba(0, 0, 0, 0.55);
+  --danger-bg: rgba(185, 28, 28, 0.15);
+  --danger-border: rgba(248, 113, 113, 0.3);
+  --danger-text: #fca5a5;
 }
 
 * {
@@ -28,9 +57,10 @@ body {
   padding: 2rem 1.25rem;
   font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   background-color: var(--bg-paper);
-  background-image: radial-gradient(#dcd6c8 0.75px, transparent 0.75px);
+  background-image: radial-gradient(var(--bg-dot) 0.75px, transparent 0.75px);
   background-size: 20px 20px;
   color: var(--ink-primary);
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .container {
@@ -82,6 +112,12 @@ body {
   margin-top: 0.2rem;
 }
 
+.masthead-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 .masthead-right {
   display: flex;
   align-items: center;
@@ -90,6 +126,38 @@ body {
   border: 1px solid var(--border-hairline);
   padding: 0.35rem 0.7rem;
   border-radius: 6px;
+  height: 32px;
+}
+
+.theme-btn {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: var(--card-surface);
+  color: var(--ink-secondary);
+  border: 1px solid var(--border-hairline);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.theme-btn:hover {
+  color: var(--ink-primary);
+  border-color: var(--border-strong);
+  background: var(--tag-bg);
+}
+
+.icon-sun {
+  display: none;
+}
+
+[data-theme="dark"] .icon-sun {
+  display: block;
+}
+
+[data-theme="dark"] .icon-moon {
+  display: none;
 }
 
 .mono-label {
@@ -122,11 +190,9 @@ body {
   background: var(--card-surface);
   border: 1px solid var(--border-hairline);
   border-radius: 14px;
-  box-shadow:
-    0 1px 2px rgba(24, 24, 27, 0.04),
-    0 12px 32px -8px rgba(24, 24, 27, 0.07);
+  box-shadow: var(--card-shadow);
   overflow: hidden;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .sheet.is-loading {
@@ -141,7 +207,7 @@ body {
   gap: 1rem;
   padding: 1.15rem 1.75rem;
   border-bottom: 1px solid var(--border-hairline);
-  background: #fcfbf9;
+  background: var(--card-subtle);
 }
 
 .tags {
@@ -185,7 +251,7 @@ body {
 
 .tool-btn.copied {
   color: var(--accent);
-  border-color: #fdba74;
+  border-color: var(--accent-border);
   background: var(--accent-tint);
 }
 
@@ -212,7 +278,7 @@ body {
   gap: 1rem;
   padding: 1.25rem 1.75rem;
   border-top: 1px solid var(--border-hairline);
-  background: #fcfbf9;
+  background: var(--card-subtle);
 }
 
 .author-block {
@@ -227,7 +293,7 @@ body {
   border-radius: 8px;
   background: var(--accent-tint);
   color: var(--accent);
-  border: 1px solid #fed7aa;
+  border: 1px solid var(--accent-border);
   display: grid;
   place-items: center;
   font-weight: 600;
@@ -300,8 +366,8 @@ kbd {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  background: var(--ink-primary);
-  color: #ffffff;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
   border: none;
   border-radius: 10px;
   padding: 0.8rem 1.45rem;
@@ -309,11 +375,12 @@ kbd {
   font-size: 0.9rem;
   font-weight: 500;
   cursor: pointer;
-  transition: background 0.15s ease, transform 0.15s ease;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
 }
 
 .next-btn:hover:not(:disabled) {
   background: var(--accent);
+  color: #ffffff;
   transform: translateY(-1px);
 }
 
